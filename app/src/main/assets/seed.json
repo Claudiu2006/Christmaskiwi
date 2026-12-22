@@ -1,0 +1,403 @@
+{
+  "photos": [
+    {
+      "id": "apelinsta",
+      "file": "photos/apelinsta.webp",
+      "caption": "Prin ce trec eu in danemarca",
+      "story": "repara internetul ala pls ca vreau sa te vad",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "bulgaria",
+      "file": "photos/bulgaria.webp",
+      "caption": "Vacanta Bulgareasca",
+      "story": "Stai la soare niko",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "bulgaria2",
+      "file": "photos/bulgaria2.webp",
+      "caption": "Crazy fit",
+      "story": "Bulgaria parca very nice fit",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "bulgaria3",
+      "file": "photos/bulgaria3.webp",
+      "caption": "Sunt abuzat",
+      "story": "Te rog stop abuz",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "bulgaria4",
+      "file": "photos/bulgaria4.webp",
+      "caption": "Te rog stop abuz iar",
+      "story": "Am fost batut violent am nevoie de ajutor",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "bulgaria5",
+      "file": "photos/bulgaria5.webp",
+      "caption": "Pumn",
+      "story": "Te rog sa nu imi mai dai pumni doare",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "bulgaria6",
+      "file": "photos/bulgaria6.webp",
+      "caption": "Dorm",
+      "story": "Activitatea mea favorita cu persoana mea favorita",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "cana",
+      "file": "photos/cana.webp",
+      "caption": "Artista",
+      "story": "Cea mai frumoasa cana mi a furat o mama",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "cana2",
+      "file": "photos/cana2.webp",
+      "caption": "Artista 2",
+      "story": "Munca grea si ai primit o vidra handicapata",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "cerochiefrumoasa",
+      "file": "photos/cerochiefrumoasa.webp",
+      "caption": "Unde e top ul asta",
+      "story": "La burger cu alex alex si baiatul ala am uitat, very cool",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "clipit",
+      "file": "photos/clipit.webp",
+      "caption": "Clipesti!",
+      "story": "Uite ca poti sa faci cu ochiul",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "codite",
+      "file": "photos/codite.webp",
+      "caption": "Ce par frumos!",
+      "story": "Sa mai porti parul asa",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "fendi",
+      "file": "photos/fendi.webp",
+      "caption": "Parklake",
+      "story": "Dupa ce am cautat vinyl pentru alex",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "fendi3",
+      "file": "photos/fendi3.webp",
+      "caption": "Better angle",
+      "story": "frumos la parklake",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "fendi4",
+      "file": "photos/fendi4.webp",
+      "caption": "Nice photo of us",
+      "story": "No story",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "fendi5",
+      "file": "photos/fendi5.webp",
+      "caption": "Ma stramb",
+      "story": "I hate my girlfriend!",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "fendiniko",
+      "file": "photos/fendiniko.webp",
+      "caption": "FENDI",
+      "story": "La un fendi cu iubita mea, arat de parca am fost batut",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "fendiniko2",
+      "file": "photos/fendiniko2.webp",
+      "caption": "FENDI",
+      "story": "Mama ce pofta am de fendi",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "hairline",
+      "file": "photos/hairline.webp",
+      "caption": "Cooked",
+      "story": "Chelim amandoi e rau",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "hairline2",
+      "file": "photos/hairline2.webp",
+      "caption": "Pup pe chelie",
+      "story": "Un sarut pe frunte asa frumos",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "hanorac-niko",
+      "file": "photos/hanorac-niko.webp",
+      "caption": "Ce pulover misto",
+      "story": "De unde il ai?",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "happy",
+      "file": "photos/happy.webp",
+      "caption": "Aici eram fericit",
+      "story": "De ce e evident in poza",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "inimioara",
+      "file": "photos/inimioara.webp",
+      "caption": "Machiaj absolut minunat",
+      "story": "<3",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "lamntelega",
+      "file": "photos/lamntelega.webp",
+      "caption": "Telega lifestyle",
+      "story": "Se vede sonia pe ceas e disturbing",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "lamntelega2",
+      "file": "photos/lamntelega2.webp",
+      "caption": "Telega lifestyle 2",
+      "story": "Nu se mai vede sonia mai bine",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "limba",
+      "file": "photos/limba.webp",
+      "caption": "Baga limba inapoi",
+      "story": "Bai baga limba aia in gura",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "machiajminunat",
+      "file": "photos/machiajminunat.webp",
+      "caption": "Fac rugaciune la acest machiaj",
+      "story": "Imi place!",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "minunat",
+      "file": "photos/minunat.webp",
+      "caption": "2 zile la telega de gatit",
+      "story": "Am gatit prea mult atunci",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "minunat2",
+      "file": "photos/minunat2.webp",
+      "caption": "Happy dupa ce a mancat pizza",
+      "story": "Nu se stie daca fix pizza a fost dar tot happy",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "mogging",
+      "file": "photos/mogging.webp",
+      "caption": "-_-",
+      "story": "Putin stramb foarte chinez",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "mortbaie",
+      "file": "photos/mortbaie.webp",
+      "caption": "Moments before disaster",
+      "story": "Mort de beat in baie",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "mortbaie2",
+      "file": "photos/mortbaie2.webp",
+      "caption": "Disaster",
+      "story": "Mort de beat in baie la ziua mea",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "nikoalcool",
+      "file": "photos/nikoalcool.webp",
+      "caption": "Un ochi fuge la niko altul la capitan",
+      "story": "Alte doua chestii pe care le indragesc mult",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "nush",
+      "file": "photos/nush.webp",
+      "caption": "N am idee unde eram",
+      "story": "Dar imi place poza asta mult",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "ochiamri",
+      "file": "photos/ochiamri.webp",
+      "caption": "Big eyes",
+      "story": "Big ass eyes",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "primatelega",
+      "file": "photos/primatelega.webp",
+      "caption": "Prima telega",
+      "story": "Iara ai hanoracul meu, also good night",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "sex",
+      "file": "photos/sex.webp",
+      "caption": "Aoleu niko ce faci",
+      "story": "Eu zic ca se razbuna pentru dezastrul din baie",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "telegabautsubsol",
+      "file": "photos/telegabautsubsol.webp",
+      "caption": "Iara telega",
+      "story": "Aici tudor gave his blessing",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "titties",
+      "file": "photos/titties.webp",
+      "caption": "Boobies",
+      "story": "Booobies",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "titties2",
+      "file": "photos/titties2.webp",
+      "caption": "BOOOOOOBIES",
+      "story": "BOOOOOOOOOOOOOOBIES",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "tricoulmeu",
+      "file": "photos/tricoulmeu.webp",
+      "caption": "Nu imi mai fura tricourile si asa am putine",
+      "story": "Nu vezi ca port tricouri cu gauri in ele",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "tu",
+      "file": "photos/tu.webp",
+      "caption": "Salut niko",
+      "story": "Te iubesc",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "ziuamea",
+      "file": "photos/ziuamea.webp",
+      "caption": "Am facut si eu 20 de ani",
+      "story": "Si tu esti acolo respect",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "ziuamea2",
+      "file": "photos/ziuamea2.webp",
+      "caption": "Ce frumoasa esti draga",
+      "story": "Atat am de spus",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "ziuameabeat",
+      "file": "photos/ziuameabeat.webp",
+      "caption": "Mort eram",
+      "story": "Tu erai mai bine",
+      "dateTaken": "",
+      "favorite": false
+    },
+    {
+      "id": "ziuameabeatsarut",
+      "file": "photos/ziuameabeatsarut.webp",
+      "caption": "Yummy",
+      "story": "Te iubesc",
+      "dateTaken": "",
+      "favorite": false
+    }
+  ],
+  "albums": [
+    {
+      "id": "album-bulgaria",
+      "title": "Bulgaria",
+      "description": "Bulgaria trippp",
+      "coverPhotoId": "bulgaria",
+      "photoIds": [
+        "bulgaria",
+        "bulgaria2",
+        "bulgaria3",
+        "bulgaria4",
+        "bulgaria5",
+        "bulgaria6"
+      ]
+    }
+  ],
+  "trivia": [
+    {
+      "id": "q-001",
+      "question": "Where did we take this photo?",
+      "options": [
+        "The coast",
+        "The park",
+        "A café",
+        "At home"
+      ],
+      "correctIndex": 1,
+      "relatedPhotoId": null,
+      "explanation": "We had just finished our walk in the park."
+    }
+  ]
+}
