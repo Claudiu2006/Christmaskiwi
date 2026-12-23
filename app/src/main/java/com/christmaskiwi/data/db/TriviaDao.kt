@@ -23,6 +23,9 @@ interface TriviaDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertAll(questions: List<TriviaQuestionEntity>)
 
+    @Query("DELETE FROM trivia_questions")
+    suspend fun deleteAll()
+
     @Query("DELETE FROM trivia_questions WHERE id = :id")
     suspend fun deleteById(id: String)
 }

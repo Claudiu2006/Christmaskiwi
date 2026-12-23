@@ -8,7 +8,10 @@ import com.christmaskiwi.data.db.ChristmasDatabase
 import com.christmaskiwi.data.db.PhotoEntity
 import com.christmaskiwi.data.db.TriviaQuestionEntity
 import com.christmaskiwi.data.repository.AlbumRepository
+import com.christmaskiwi.data.repository.PhotoImportRepository
+import com.christmaskiwi.data.repository.PhotoImportItem
 import com.christmaskiwi.data.repository.PhotoRepository
+import com.christmaskiwi.data.repository.selectPhotoOfTheDay
 import com.christmaskiwi.data.repository.TriviaRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -16,6 +19,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
@@ -33,10 +37,7 @@ class HomeViewModel(private val photosRepository: PhotoRepository) : ViewModel()
 
     /** A stable featured item for today; it will not randomly change on recomposition. */
     val featuredPhoto: StateFlow<PhotoEntity?> = photosRepository.observeAll()
-        .map { photos ->
-            if (photos.isEmpty()) null
-            else photos[(java.time.LocalDate.now().dayOfYear - 1) % photos.size]
-        }
+        .map { photos -> selectPhotoOfTheDay(photos) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 }
 
@@ -44,7 +45,8 @@ class HomeViewModel(private val photosRepository: PhotoRepository) : ViewModel()
 @OptIn(ExperimentalCoroutinesApi::class)
 class MemoriesViewModel(
     private val photosRepository: PhotoRepository,
-    private val albumsRepository: AlbumRepository
+    private val albumsRepository: AlbumRepository,
+    private val photoImportRepository: PhotoImportRepository
 ) : ViewModel() {
     private val _filter = MutableStateFlow(PhotoFilter.ALL)
     val filter: StateFlow<PhotoFilter> = _filter.asStateFlow()
@@ -64,6 +66,12 @@ class MemoriesViewModel(
 
     private val _selectedPhotoIds = MutableStateFlow<Set<String>>(emptySet())
     val selectedPhotoIds: StateFlow<Set<String>> = _selectedPhotoIds.asStateFlow()
+
+    private val _isImporting = MutableStateFlow(false)
+    val isImporting: StateFlow<Boolean> = _isImporting.asStateFlow()
+
+    private val _importMessage = MutableStateFlow<String?>(null)
+    val importMessage: StateFlow<String?> = _importMessage.asStateFlow()
 
     fun setFilter(filter: PhotoFilter) {
         _filter.value = filter
@@ -98,6 +106,49 @@ class MemoriesViewModel(
             onComplete(selected.size)
         }
     }
+
+    fun importPhotos(items: List<PhotoImportItem>) {
+        if (items.isEmpty() || _isImporting.value) return
+        viewModelScope.launch {
+            _isImporting.value = true
+            _importMessage.value = null
+            try {
+                val result = photoImportRepository.importUris(items)
+                val failureHint = result.firstFailure
+                    ?.take(160)
+                    ?.let { " Prima poza a facut figuri: $it" }
+                    .orEmpty()
+                _importMessage.value = when {
+                    result.failedCount == 0 -> "${result.addedCount} poze adaugate, BINEEEE!"
+                    result.addedCount == 0 -> "Nu am reusit sa adaug pozele e rau mai incearca pls odata.$failureHint"
+                    else -> "${result.addedCount} poze adaugate; ${result.failedCount} n-au vrut sa se citeasca fac figuri :(. $failureHint"
+                }
+            } catch (error: Exception) {
+                _importMessage.value = error.message ?: "Importul NU MERGE IN PLM. Mai incearca o data :(."
+            } finally {
+                _isImporting.value = false
+            }
+        }
+    }
+
+    fun clearImportMessage() {
+        _importMessage.value = null
+    }
+
+    fun deletePhotos(photoIds: Collection<String>, onComplete: (Int) -> Unit = {}) {
+        val ids = photoIds.distinct()
+        if (ids.isEmpty()) return
+        viewModelScope.launch {
+            _importMessage.value = null
+            try {
+                val deletedCount = photoImportRepository.deletePhotos(ids)
+                cancelSelection()
+                onComplete(deletedCount)
+            } catch (error: Exception) {
+                _importMessage.value = error.message ?: "Nu am reusit sa sterg pozele mai bine tu vrei sa scapi de mine."
+            }
+        }
+    }
 }
 
 /** Album list and album detail state. */
@@ -129,14 +180,14 @@ class AlbumsViewModel(private val albumsRepository: AlbumRepository) : ViewModel
     fun createAlbum(title: String, description: String = "") {
         viewModelScope.launch {
             runCatching { albumsRepository.createAlbum(title, description) }
-                .onFailure { _message.value = it.message ?: "Could not create album." }
+                .onFailure { _message.value = it.message ?: "Nu am reusit sa fac albumul try again " }
         }
     }
 
     fun renameAlbum(id: String, title: String, description: String) {
         viewModelScope.launch {
             runCatching { albumsRepository.renameAlbum(id, title, description) }
-                .onFailure { _message.value = it.message ?: "Could not rename album." }
+                .onFailure { _message.value = it.message ?: "Nu am reusit sa schimb numele albumului. Ma cac in gura mea" }
         }
     }
 
@@ -146,6 +197,10 @@ class AlbumsViewModel(private val albumsRepository: AlbumRepository) : ViewModel
 
     fun removePhoto(albumId: String, photoId: String) {
         viewModelScope.launch { albumsRepository.removePhoto(albumId, photoId) }
+    }
+
+    fun setCoverPhoto(albumId: String, photoId: String?) {
+        viewModelScope.launch { albumsRepository.setCoverPhoto(albumId, photoId) }
     }
 
     fun addPhotos(albumId: String, photoIds: Collection<String>) {
@@ -205,6 +260,30 @@ class TriviaViewModel(private val triviaRepository: TriviaRepository) : ViewMode
     fun playAgain() = startGame()
 }
 
+/** Supplies an ordered photo list and current photo to the swipeable viewer. */
+class PhotoViewerViewModel(private val photosRepository: PhotoRepository) : ViewModel() {
+    private val _photoId = MutableStateFlow<String?>(null)
+
+    val photos: StateFlow<List<PhotoEntity>> = photosRepository.observeAll()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val currentPhoto: StateFlow<PhotoEntity?> = combine(_photoId, photosRepository.observeAll()) { id, all ->
+        all.firstOrNull { it.id == id }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    fun showPhoto(id: String) {
+        _photoId.value = id
+    }
+
+    fun showPhotoAt(index: Int) {
+        _photoId.value = photos.value.getOrNull(index)?.id
+    }
+
+    fun toggleFavorite(id: String) {
+        viewModelScope.launch { photosRepository.toggleFavorite(id) }
+    }
+}
+
 data class MatchCardState(
     val cardId: String,
     val photoId: String,
@@ -232,7 +311,7 @@ class MemoryMatchViewModel(
     private var mismatchJob: kotlinx.coroutines.Job? = null
 
     fun startGame(pairCount: Int = 6, albumId: String? = null) {
-        require(pairCount == 6 || pairCount == 8) { "Choose 6 or 8 pairs." }
+        require(pairCount == 6 || pairCount == 8) { "Alege 6 sau 8 perechi (6 daca esti pussy)" }
         mismatchJob?.cancel()
         viewModelScope.launch {
             val source = if (albumId == null) {
@@ -243,7 +322,7 @@ class MemoryMatchViewModel(
             val chosen = source.shuffled().take(pairCount)
             if (chosen.size < pairCount) {
                 _state.value = MemoryMatchState(
-                    message = "This selection has ${chosen.size} photos; choose a smaller game or another album."
+                    message = "Albumul are doar ${chosen.size} poze. Alege mai putine perechi sau alt album"
                 )
                 return@launch
             }
@@ -308,6 +387,12 @@ class ChristmasKiwiViewModelFactory(context: Context) : ViewModelProvider.Factor
     private val database = ChristmasDatabase.getInstance(context.applicationContext)
     private val photoRepository = PhotoRepository(database.photoDao())
     private val albumRepository = AlbumRepository(database.albumDao(), database.albumPhotoDao())
+    private val photoImportRepository = PhotoImportRepository(
+        context = context.applicationContext,
+        photos = photoRepository,
+        albums = albumRepository,
+        database = database
+    )
     private val triviaRepository = TriviaRepository(database.triviaDao())
 
     @Suppress("UNCHECKED_CAST")
@@ -316,11 +401,13 @@ class ChristmasKiwiViewModelFactory(context: Context) : ViewModelProvider.Factor
             modelClass.isAssignableFrom(HomeViewModel::class.java) ->
                 HomeViewModel(photoRepository)
             modelClass.isAssignableFrom(MemoriesViewModel::class.java) ->
-                MemoriesViewModel(photoRepository, albumRepository)
+                MemoriesViewModel(photoRepository, albumRepository, photoImportRepository)
             modelClass.isAssignableFrom(AlbumsViewModel::class.java) ->
                 AlbumsViewModel(albumRepository)
             modelClass.isAssignableFrom(TriviaViewModel::class.java) ->
                 TriviaViewModel(triviaRepository)
+            modelClass.isAssignableFrom(PhotoViewerViewModel::class.java) ->
+                PhotoViewerViewModel(photoRepository)
             modelClass.isAssignableFrom(MemoryMatchViewModel::class.java) ->
                 MemoryMatchViewModel(photoRepository, albumRepository)
             else -> throw IllegalArgumentException("Unknown ViewModel: ${modelClass.name}")

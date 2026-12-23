@@ -3,6 +3,7 @@ package com.christmaskiwi.data.seed
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.room.withTransaction
 import com.christmaskiwi.data.db.AlbumEntity
@@ -19,32 +20,60 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDate
 import java.time.ZoneId
+import java.security.MessageDigest
 
 private val Context.seedDataStore by preferencesDataStore(name = "christmaskiwi_seed_preferences")
 
-/** Imports assets/seed.json on the first successful app launch only. */
+/** Imports starter content once and syncs changed bundled trivia on later launches. */
 object SeedImporter {
     private val importedKey = booleanPreferencesKey("seed_imported")
+    private val triviaFingerprintKey = stringPreferencesKey("seed_trivia_fingerprint")
     private val mutex = Mutex()
 
     /**
-     * Parse and validate the bundled seed, write all rows in a single Room
-     * transaction, then record completion in DataStore. If anything fails,
-     * the flag remains false and a later app launch can retry.
+     * Imports photos and albums once. When seed.json's trivia section changes,
+     * only the trivia table is refreshed, leaving local photos and albums alone.
      */
     suspend fun seedIfNeeded(context: Context, database: ChristmasDatabase) {
         val appContext = context.applicationContext
 
         // Avoid two simultaneous callers both trying to perform the import.
         mutex.withLock {
-            val alreadyImported = appContext.seedDataStore.data.first()[importedKey] == true
-            if (alreadyImported) return
-
-            val seed = withContext(Dispatchers.IO) {
-                val json = appContext.assets.open("seed.json")
+            val preferences = appContext.seedDataStore.data.first()
+            val seedJson = withContext(Dispatchers.IO) {
+                appContext.assets.open("seed.json")
                     .bufferedReader(Charsets.UTF_8)
                     .use { it.readText() }
-                parseAndValidate(json, appContext)
+            }
+            val triviaFingerprint = triviaFingerprint(seedJson)
+
+            if (preferences[importedKey] == true) {
+                if (preferences[triviaFingerprintKey] == triviaFingerprint) return
+
+                val changedSeed = withContext(Dispatchers.IO) {
+                    parseAndValidate(seedJson, appContext)
+                }
+                val savedPhotoIds = database.photoDao().observeAll()
+                    .first()
+                    .mapTo(mutableSetOf<String>()) { it.id }
+                val questions = changedSeed.triviaQuestions.map { question ->
+                    if (question.relatedPhotoId != null && question.relatedPhotoId !in savedPhotoIds) {
+                        question.copy(relatedPhotoId = null)
+                    } else question
+                }
+
+                database.withTransaction {
+                    database.triviaDao().deleteAll()
+                    if (questions.isNotEmpty()) database.triviaDao().insertAll(questions)
+                }
+                appContext.seedDataStore.edit { values ->
+                    values[triviaFingerprintKey] = triviaFingerprint
+                }
+                return
+            }
+
+            val seed = withContext(Dispatchers.IO) {
+                parseAndValidate(seedJson, appContext)
             }
 
             database.withTransaction {
@@ -57,8 +86,16 @@ object SeedImporter {
             // Set this only after the Room transaction succeeds.
             appContext.seedDataStore.edit { preferences ->
                 preferences[importedKey] = true
+                preferences[triviaFingerprintKey] = triviaFingerprint
             }
         }
+    }
+
+    private fun triviaFingerprint(seedJson: String): String {
+        val triviaJson = JSONObject(seedJson).optJSONArray("trivia") ?: JSONArray()
+        val digest = MessageDigest.getInstance("SHA-256")
+            .digest(triviaJson.toString().toByteArray(Charsets.UTF_8))
+        return digest.joinToString("") { byte -> "%02x".format(byte.toInt() and 0xff) }
     }
 
     private data class ParsedSeed(

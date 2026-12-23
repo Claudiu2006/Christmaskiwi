@@ -54,6 +54,7 @@ private val START_DATE: LocalDate = LocalDate.of(2026, 7, 9)
 fun HomeScreen(
     viewModel: HomeViewModel,
     onOpenMemories: () -> Unit,
+    onOpenPhoto: (String) -> Unit,
     onOpenTrivia: () -> Unit,
     onOpenMatch: () -> Unit
 ) {
@@ -76,7 +77,10 @@ fun HomeScreen(
             item {
                 FeaturedMemoryCard(
                     photo = featuredPhoto,
-                    onClick = onOpenMemories
+                    onClick = {
+                        val photoId = featuredPhoto?.id
+                        if (photoId == null) onOpenMemories() else onOpenPhoto(photoId)
+                    }
                 )
             }
             item {
@@ -132,9 +136,9 @@ private fun DaysTogetherCard() {
     val totalDays = ChronoUnit.DAYS.between(START_DATE, safeToday)
     val timeTogether = Period.between(START_DATE, safeToday)
     val breakdown = buildList {
-        if (timeTogether.years > 0) add("${timeTogether.years} ${plural(timeTogether.years, "year")}")
-        if (timeTogether.months > 0) add("${timeTogether.months} ${plural(timeTogether.months, "month")}")
-        if (timeTogether.days > 0 || isEmpty()) add("${timeTogether.days} ${plural(timeTogether.days, "day")}")
+        if (timeTogether.years > 0) add("${timeTogether.years} ${unit(timeTogether.years, "an", "ani")}")
+        if (timeTogether.months > 0) add("${timeTogether.months} ${unit(timeTogether.months, "luna", "luni")}")
+        if (timeTogether.days > 0 || isEmpty()) add("${timeTogether.days} ${unit(timeTogether.days, "zi", "zile")}")
     }.joinToString(" · ")
 
     Card(
@@ -186,7 +190,7 @@ private fun FeaturedMemoryCard(photo: PhotoEntity?, onClick: () -> Unit) {
                 if (photo != null) {
                     MemoryPhoto(
                         sourceUri = photo.sourceUri,
-                        contentDescription = photo.caption.ifBlank { "Featured memory" },
+                        contentDescription = photo.caption.ifBlank { "Poza cu amintirea noastra" },
                         modifier = Modifier.fillMaxWidth().height(205.dp)
                     )
                 } else {
@@ -195,7 +199,7 @@ private fun FeaturedMemoryCard(photo: PhotoEntity?, onClick: () -> Unit) {
                             .background(MaterialTheme.colorScheme.surfaceVariant),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("Your memories will appear here", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("Aici apar amintirile noastre, daca bagi si tu poze :)", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 Column(modifier = Modifier.padding(16.dp)) {
@@ -234,8 +238,8 @@ private fun QuickActions(onTrivia: () -> Unit, onMatch: () -> Unit, onAddPhoto: 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("JOCULETE", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-            QuickActionCard("✦", "Trivia Night", "Putine intrebari puse de mine pentru tine :)", Modifier.weight(1f), onTrivia)
-            QuickActionCard("♡", "Match memories", "A tiny card game", Modifier.weight(1f), onMatch)
+            QuickActionCard("✦", "Quiz pentru tine", "Putine intrebari puse de mine :)", Modifier.weight(1f), onTrivia)
+            QuickActionCard("♡", "Gaseste perechea", "Pozele noastre fac matching", Modifier.weight(1f), onMatch)
         }
         OutlinedButton(onClick = onAddPhoto, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
             Text("＋   Adauga o poza")
@@ -264,7 +268,7 @@ private fun QuickActionCard(
     }
 }
 
-private fun plural(count: Int, word: String): String = if (count == 1) word else "${word}s"
+private fun unit(count: Int, singular: String, plural: String): String = if (count == 1) singular else plural
 
 @Composable
 private fun Snowfall(modifier: Modifier = Modifier) {

@@ -24,6 +24,9 @@ interface AlbumDao {
     @Update
     suspend fun update(album: AlbumEntity)
 
+    @Query("UPDATE albums SET coverPhotoId = NULL WHERE coverPhotoId = :photoId")
+    suspend fun clearCoversForPhoto(photoId: String)
+
     /** Foreign-key cascade removes album-photo links, but never the photos. */
     @Query("DELETE FROM albums WHERE id = :id")
     suspend fun deleteById(id: String)

@@ -1,6 +1,7 @@
 package com.christmaskiwi
 
 import android.os.Bundle
+import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -26,13 +27,16 @@ import com.christmaskiwi.data.db.ChristmasDatabase
 import com.christmaskiwi.data.seed.SeedImporter
 import com.christmaskiwi.ui.navigation.ChristmasKiwiApp
 import com.christmaskiwi.ui.theme.ChristmasKiwiTheme
+import com.christmaskiwi.widget.WidgetRotationScheduler
 
 class MainActivity : ComponentActivity() {
     private val database by lazy { ChristmasDatabase.getInstance(applicationContext) }
+    private val widgetPhotoIdState = mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        widgetPhotoIdState.value = intent.getStringExtra(EXTRA_WIDGET_PHOTO_ID)
         setContent {
             ChristmasKiwiTheme {
                 var retryNumber by remember { mutableIntStateOf(0) }
@@ -42,15 +46,20 @@ class MainActivity : ComponentActivity() {
                     importState = SeedImportState.Loading
                     importState = try {
                         SeedImporter.seedIfNeeded(applicationContext, database)
+                        WidgetRotationScheduler.ensureScheduled(applicationContext)
+                        runCatching { WidgetRotationScheduler.updateWidgetNow(applicationContext) }
                         SeedImportState.Ready
-                    } catch (error: Exception) {
-                        SeedImportState.Failed(error.message ?: "Unknown seed import error")
+                    } catch (_: Exception) {
+                        SeedImportState.Failed("Nu am reusit sa incarc amintirile fuckkkk nu merge seeder fuckkkkkk:(")
                     }
                 }
 
                 when (val state = importState) {
                     SeedImportState.Loading -> ImportLoadingScreen()
-                    SeedImportState.Ready -> ChristmasKiwiApp()
+                    SeedImportState.Ready -> ChristmasKiwiApp(
+                        initialPhotoId = widgetPhotoIdState.value,
+                        onWidgetPhotoOpened = { widgetPhotoIdState.value = null }
+                    )
                     is SeedImportState.Failed -> ImportErrorScreen(
                         message = state.message,
                         onRetry = { retryNumber++ }
@@ -58,6 +67,16 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        widgetPhotoIdState.value = intent.getStringExtra(EXTRA_WIDGET_PHOTO_ID)
+    }
+
+    companion object {
+        const val EXTRA_WIDGET_PHOTO_ID = "photo_id"
     }
 }
 
@@ -76,7 +95,7 @@ private fun ImportLoadingScreen() {
             verticalArrangement = Arrangement.Center
         ) {
             CircularProgressIndicator()
-            Text("Preparing your memories…", modifier = Modifier.padding(top = 16.dp))
+            Text("Prepar amintiri sunt nebun stai o leaca", modifier = Modifier.padding(top = 16.dp))
         }
     }
 }
@@ -89,10 +108,10 @@ private fun ImportErrorScreen(message: String, onRetry: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Text("ChristmasKiwi couldn't load its starter memories.")
+            Text("Ceva nu merge bine ce drq are")
             Text(message, modifier = Modifier.padding(top = 8.dp))
             Button(onClick = onRetry, modifier = Modifier.padding(top = 16.dp)) {
-                Text("Try again")
+                Text("Mai incearca")
             }
         }
     }

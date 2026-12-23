@@ -388,16 +388,133 @@
   "trivia": [
     {
       "id": "q-001",
-      "question": "Where did we take this photo?",
+      "question": "Unde te afli in aceasta poza",
       "options": [
-        "The coast",
-        "The park",
-        "A café",
-        "At home"
+        "Bulbucata residence",
+        "Telega jos langa subsol",
+        "Nu stiu lasa ma",
+        "Telega in fata langa casa"
+      ],
+      "correctIndex": 3,
+      "relatedPhotoId": "codite",
+      "explanation": "Nu sunt sigur dar aici a fost cand a fost si ziua lui madi parca?."
+    },
+    {
+      "id": "q-002",
+      "question": "Ce am facut in ziua cand a fost facuta aceasta poza minunata?",
+      "options": [
+        "Dulce dragoste",
+        "Cumparat cadou lui alex",
+        "Fugit de 3 tigani",
+        "Mers sa mancam fendi"
+      ],
+      "correctIndex": 1,
+      "relatedPhotoId": "fendi3",
+      "explanation": "Era ziua lui si am mers sa cumparam vinyl 3 days grace."
+    },
+    {
+      "id": "q-003",
+      "question": "De ce eram eu asa de fericit?",
+      "options": [
+        "Aveam fendi in mana si ma gandeam ca o sa mananc",
+        "Aveam femeie langa si ma gandeam cum o sa o mananc",
+        "Zambeam ca prostul ca na prostul rade",
+        "Realizasem ca femeia mea o sa termine fendiul mai repede ca mine si ma simteam castigat in viata"
+      ],
+      "correctIndex": 3,
+      "relatedPhotoId": "fendiniko2",
+      "explanation": "Unii spun ca acela este moementul cand m am indragostit de tine."
+    },
+    {
+      "id": "q-004",
+      "question": "Cine are harline ul mai distrus?",
+      "options": [
+        "Andrei Claudiu Dumitru",
+        "Nicoleta Adriana Petre",
+        "Radulescu Andrei Marius Ioan",
+        "Tudor Mosul"
+      ],
+      "correctIndex": 2,
+      "relatedPhotoId": "hairline",
+      "explanation": "Este foarte close dar cred ca marius e mai rau."
+    },
+    {
+      "id": "q-005",
+      "question": "De ce zambeam ca un handicapat?",
+      "options": [
+        "because #ihatemygirlfriend",
+        "because #ilovemygirlfirend",
+        "ma gandeam la cum o sa imi ia AI ul jobul si orice as face tot ajung sa lucrez la lidl ",
+        "cur"
+      ],
+      "correctIndex": 1,
+      "relatedPhotoId": "happy",
+      "explanation": "Probabil ma gandeam si la cur dar i love my girlfriend <3."
+    },
+    {
+      "id": "q-006",
+      "question": "Ce evenimet istoric important s a intamplat prior to this picture?",
+      "options": [
+        "Doua persoane minunate s au gandit sa isi solidifice relatia si sa se declare oficial impreuna",
+        "Probabil mult consum de alcool",
+        "Petrecere!",
+        "Nu stiu ma lasa ma in pace fraiere #ihatemyboyfriend"
+      ],
+      "correctIndex": 0,
+      "relatedPhotoId": "lamntelega",
+      "explanation": "Posibil sa fiu un mincinos cacacios dar eu asa stiam."
+    },
+    {
+      "id": "q-007",
+      "question": "Ce am facut in weekendul cand e facuta poza asta?",
+      "options": [
+        "Mult sex",
+        "Extrem de multa mancare si dupa mult sex",
+        "Doar mancare",
+        "Batai greco-romane"
+      ],
+      "correctIndex": 1,
+      "relatedPhotoId": "minunat",
+      "explanation": "Vreau doar sa stii ca am doua poze din acest weekend si sunt amandoua numite minunat pentru ca arati incredibil."
+    },
+    {
+      "id": "q-008",
+      "question": "Care a fost primul joc pe care l am jucat impreuna?",
+      "options": [
+        "Phasmophobia",
+        "Dbd",
+        "Repo",
+        "Stardew valley"
       ],
       "correctIndex": 1,
       "relatedPhotoId": null,
-      "explanation": "We had just finished our walk in the park."
+      "explanation": "Sincer am incercat sa imi amintesc daca ne am jucat ceva si acum cativa ani impreuna dar i honestly cant remember."
+    },
+    {
+      "id": "q-009",
+      "question": "Ce joc dark souls nu ne vom juca niciodata?",
+      "options": [
+        "Dark Souls",
+        "Dark Souls III",
+        "Dark Souls II",
+        "Nu mai sunt jocuri ds"
+      ],
+      "correctIndex": 2,
+      "relatedPhotoId": null,
+      "explanation": "Poate daca ma rogi foarte tare si esti curioasa dar iti zic e oribil."
+    },
+    {
+      "id": "q-010",
+      "question": "La ce boss ne am chinuit cel mai mult in Elden Ring momentan?",
+      "options": [
+        "Cavalerul 1 si cavalerul 2 ma pis pe ei",
+        "Rinocerul spatial cand eram underleveled",
+        "Baiatul ala de sub pamant dragonskin prima oara cand ne am batut cu el",
+        "None suntem prea buni easy"
+      ],
+      "correctIndex": 0,
+      "relatedPhotoId": null,
+      "explanation": "Ma gandeam si la rinocer sincer dar nu se pune ca l am batut singur."
     }
   ]
 }

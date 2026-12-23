@@ -51,7 +51,7 @@ class AlbumRepository(
 
     suspend fun createAlbum(title: String, description: String = ""): String {
         val cleanTitle = title.trim()
-        require(cleanTitle.isNotEmpty()) { "Album title cannot be blank." }
+        require(cleanTitle.isNotEmpty()) { "Albumul trebuie sa aiba un nume, iubire :)" }
         val id = UUID.randomUUID().toString()
         albumDao.insert(
             AlbumEntity(
@@ -68,13 +68,17 @@ class AlbumRepository(
     suspend fun renameAlbum(id: String, title: String, description: String) {
         val current = albumDao.getById(id) ?: return
         val cleanTitle = title.trim()
-        require(cleanTitle.isNotEmpty()) { "Album title cannot be blank." }
+        require(cleanTitle.isNotEmpty()) { "Albumul trebuie sa aiba un nume, iubire :)" }
         albumDao.update(current.copy(title = cleanTitle, description = description.trim()))
     }
 
     suspend fun setCoverPhoto(id: String, photoId: String?) {
         val current = albumDao.getById(id) ?: return
         albumDao.update(current.copy(coverPhotoId = photoId))
+    }
+
+    suspend fun clearCoversForPhoto(photoId: String) {
+        albumDao.clearCoversForPhoto(photoId)
     }
 
     /** Deleting an album cascades to its link rows, never to the photos. */
